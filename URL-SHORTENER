@@ -1,0 +1,19 @@
+import random
+links = {}
+while True:
+    print("\n1. Make Short Link   2. Open Link   3. Exit")
+    choice = input("Pick an option: ")
+    if choice == "1":
+        long_url = input("Paste your long link: ")
+        code = str(random.randint(1000, 9999))  # Creates a 4-digit code
+        links[code] = long_url
+        print("Your short link is: short.ly/" + code)
+    elif choice == "2":
+        code = input("Enter the 4-digit code: ")
+        if code in links:
+            print("Opening original link:", links[code])
+        else:
+            print("Link not found!")
+    elif choice == "3":
+        print("Goodbye!")
+        break
